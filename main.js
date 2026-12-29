@@ -155,7 +155,7 @@ function drawCart(){
  $('#sub').textContent=money(s/100);$('#cartCount').textContent=n;
  msg.push(t('total')+' '+money(s/100));
  const wa=$('#waOrderBtn');wa?.setAttribute('aria-disabled',String(!n));$('#clear').disabled=!n;
- if(!wa)return; if(n)wa.href='https://wa.me/?text='+encodeURIComponent(msg.join('\n'));else wa.removeAttribute('href')
+ if(!wa)return; if(n)wa.href='https://wa.me/994707191916?text='+encodeURIComponent(msg.join('\n'));else wa.removeAttribute('href')
 }
 
 $('#cartList').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const c=cart.get(b.dataset.n);if(!c)return;c.q+=+b.dataset.a;if(c.q<1)cart.delete(b.dataset.n);drawCart()});
@@ -184,18 +184,7 @@ document.addEventListener('keydown',e=>{
 
 
 
-const seasons={w:['#1e0b10','#2b1017','#e5b582'],sp:['#18241d','#223329','#e0a96d'],su:['#261812','#36231a','#f2b872'],au:['#24120c','#341b12','#e69a5c']};
-for(const button of $$('.season-btn')){
- button.onclick=()=>{
-  const colors=seasons[button.dataset.season];
-  ['--ink','--char','--caramel'].forEach((key,i)=>document.documentElement.style.setProperty(key,colors[i]));
-  for(const item of $$('.season-btn')){
-   item.classList.toggle('on',item===button);
-   item.setAttribute('aria-pressed',String(item===button));
-  }
- };
-}
-const draft=text=>'https://wa.me/?text='+encodeURIComponent(text);
+const draft=text=>'https://wa.me/994707191916?text='+encodeURIComponent(text);
 function updateRecipe(){
  const choices=$$('#builder select');
  const total=money(choices.reduce((sum,field)=>sum+Number(field.value),0));
@@ -212,7 +201,7 @@ function applyAll(){
   $$('[data-ru'+suffix+']').forEach(el=>{
    if(!el.hasAttribute('data-en'+suffix))el.setAttribute('data-en'+suffix,attr?el.getAttribute(attr):el.textContent);
    const value=el.getAttribute('data-'+lang+suffix);
-   if(attr)el.setAttribute(attr,value);else el.textContent=value
+   if(value!=null){if(attr)el.setAttribute(attr,value);else el.textContent=value}else if(attr)el.setAttribute(attr,el.getAttribute('data-en'+suffix));else el.textContent=el.getAttribute('data-en'+suffix)
   })
  }
  if($('#dailyOrder') && $('.studio h3')) if($('#dailyOrder') && $('.studio h3')) $('#dailyOrder').href=draft($('.studio h3').textContent+' · 300 ml · 6.50 ₼');
